@@ -1,4 +1,5 @@
 <!-- TWIGGY V2 START -->
+
 # Twiggy Genie v2 — authenticated Streamable HTTP MCP
 
 The v2 entry point is `backend.secure_api:app`. It replaces the legacy demo entry point without deleting it.
@@ -26,18 +27,18 @@ Run `py evaluations/eval_v2.py` against a running local server, or append `--bas
 
 ## v2 evaluation results
 
-| Metric | Measured result |
-|---|---:|
-| total | 40 |
-| passed | 35 |
-| failed | 0 |
-| review | 5 |
-| constraint violations | 0 |
-| average tool calls | 5.95 |
-| average latency ms | 1813.98 |
-| llm cost usd | 0.0 |
-| task success percent | 87.5 |
-| MCP contract checks passed | 14/14 |
+| Metric                     | Measured result |
+| -------------------------- | --------------: |
+| total                      |              40 |
+| passed                     |              35 |
+| failed                     |               0 |
+| review                     |               5 |
+| constraint violations      |               0 |
+| average tool calls         |            5.95 |
+| average latency ms         |         1813.98 |
+| llm cost usd               |             0.0 |
+| task success percent       |            87.5 |
+| MCP contract checks passed |           14/14 |
 
 Results are local evaluation outcomes, not official hidden-test results. Review cases are not passes. The agent is deterministic, so LLM cost is zero. State is in-memory and resets on restart; no real food purchases, no token streaming, no model-based agent, and dietary/allergen filtering cannot guarantee actual ingredient safety.
 
@@ -301,3 +302,42 @@ Twiggy Genie demonstrates a safety-focused approach to
 conversational food ordering by combining natural language
 intent extraction, structured recommendations, MCP integration
 and explicit order confirmation mechanisms.
+
+## Test Login and Demo Access
+
+Open the deployed application and select Start Demo.
+Alternatively, sign up using a disposable test email
+and a password of at least 8 characters.
+
+Test MCP credentials are generated through:
+POST /api/eval/token
+
+Each test session creates a fresh isolated user profile.
+No permanent credentials or API keys are required.
+
+## Feature Status
+
+- User signup and login: Implemented
+- Per-user cart and order isolation: Implemented
+- Eight authenticated MCP tools: Implemented
+- Streamable HTTP at /mcp: Implemented
+- Confirmation ID protection: Implemented
+- Dietary, allergen and budget guardrails: Implemented
+- Order lifecycle simulator: Implemented
+- Multi-turn quantity changes and dish swaps: Implemented
+- Persistent database: Not implemented
+- LLM-powered reasoning: Not implemented
+- Token streaming: Not implemented
+
+## AI Usage Log
+
+ChatGPT was used to assist with project planning,
+Python implementation, MCP integration, debugging,
+frontend development, test scripts, architecture
+documentation and deployment guidance.
+
+The application was executed and tested against the
+provided dataset locally and on Render.
+
+The deployed agent uses deterministic rule-based
+processing and does not make paid LLM API calls.

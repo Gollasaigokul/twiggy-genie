@@ -26,3 +26,22 @@ flowchart LR
 - **Deployment:** single worker; state is held in memory and resets on restart. The web app and MCP share the same HTTPS origin when deployed. For production, migrate state to a transactional database, use real OAuth, rate limiting, validated address geocoding, token revocation, and persistent sessions. `/api/eval/token` is intentionally public for hackathon evaluation and creates demo-only accounts.
 - **Agent limitations:** deterministic rule-based agent (no model provider or API key), multi-turn quantity and milder swaps supported for single selected item; not general multi-turn LLM reasoning; replies are not streamed token-by-token. MCP calls and their timings are visible. No real orders or payment.
 - **Evaluation:** `evaluations/eval_v2.py` runs all supplied cases via the web agent and real MCP calls, logs actual task outcomes, constraint violations, average tool calls, latency and zero LLM cost (no paid model), and runs direct MCP negative tests. It does not report unexercised behaviors as passes; inspect the JSON report for review cases.
+
+## Data Model
+
+| Entity       | Purpose                                          |
+| ------------ | ------------------------------------------------ |
+| User Profile | User ID, diet, allergens, city and budget        |
+| Restaurant   | Restaurant ID, cuisine, location, availability   |
+| Dish         | Dish ID, restaurant ID, price, rating, allergens |
+| Cart         | User-specific selected items and total           |
+| Confirmation | Single-use ID, cart version and expiry           |
+| Order        | User-specific order items and lifecycle status   |
+| Auth Token   | Authenticated session and user association       |
+
+User profiles, carts, confirmations and orders are
+stored in memory. Restaurant and dish data are
+loaded from the provided CSV dataset.
+
+In-memory storage simplifies demonstration and
+deployment but does not survive server restarts.
