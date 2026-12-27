@@ -34,7 +34,7 @@ Run `py evaluations/eval_v2.py` against a running local server, or append `--bas
 | review | 5 |
 | constraint violations | 0 |
 | average tool calls | 5.95 |
-| average latency ms | 1230.16 |
+| average latency ms | 1813.98 |
 | llm cost usd | 0.0 |
 | task success percent | 87.5 |
 | MCP contract checks passed | 14/14 |
