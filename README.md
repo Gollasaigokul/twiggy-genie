@@ -1,3 +1,52 @@
+<!-- TWIGGY V2 START -->
+# Twiggy Genie v2 — authenticated Streamable HTTP MCP
+
+The v2 entry point is `backend.secure_api:app`. It replaces the legacy demo entry point without deleting it.
+
+Install and start:
+
+```powershell
+py -m pip install -r requirements-v2.txt
+py -m uvicorn backend.secure_api:app --host 0.0.0.0 --port 8000
+```
+
+Web Genie: http://localhost:8000/ · MCP endpoint: http://localhost:8000/mcp · Swagger: http://localhost:8000/docs
+
+Get an evaluation bearer token (fresh isolated user):
+
+```powershell
+Invoke-RestMethod -Uri 'http://127.0.0.1:8000/api/eval/token' -Method Post -ContentType 'application/json' -Body '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
+```
+
+Pass the returned token as the Authorization: Bearer header to /mcp. Eight tools: search_restaurants, get_menu, add_to_cart, view_cart, preview_order, place_order, track_order, cancel_order.
+
+See [v2 evaluator and deployment instructions](UPGRADE_V2.md) and [architecture](ARCHITECTURE.md). The Dockerfile serves the combined web, API and MCP endpoints. A public deployment URL must be verified separately.
+
+Run `py evaluations/eval_v2.py` against a running local server, or append `--base https://YOUR-DEPLOYED-HOST`.
+
+## v2 evaluation results
+
+| Metric | Measured result |
+|---|---:|
+| total | 40 |
+| passed | 35 |
+| failed | 0 |
+| review | 5 |
+| constraint violations | 0 |
+| average tool calls | 5.95 |
+| average latency ms | 1230.16 |
+| llm cost usd | 0.0 |
+| task success percent | 87.5 |
+| MCP contract checks passed | 14/14 |
+
+Results are local evaluation outcomes, not official hidden-test results. Review cases are not passes. The agent is deterministic, so LLM cost is zero. State is in-memory and resets on restart; no real food purchases, no token streaming, no model-based agent, and dietary/allergen filtering cannot guarantee actual ingredient safety.
+
+<!-- TWIGGY V2 END -->
+
+---
+
+## Original v1 documentation (legacy)
+
 # Twiggy Genie – Safety-First Food Ordering Assistant
 
 ## Overview

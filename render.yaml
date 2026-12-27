@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: twiggy-genie-v2
+    runtime: docker
+    plan: free
+    healthCheckPath: /health

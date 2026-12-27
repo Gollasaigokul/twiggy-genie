@@ -1,0 +1,12 @@
+.git
+.venv
+venv
+__pycache__
+**/__pycache__
+*.pyc
+.env
+.env.*
+.streamlit/secrets.toml
+twiggy_genie_v1
+mcp-server
+evaluations
