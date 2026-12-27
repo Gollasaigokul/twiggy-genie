@@ -1,0 +1,254 @@
+# Twiggy Genie – Safety-First Food Ordering Assistant
+
+## Overview
+
+Twiggy Genie is a conversational food ordering prototype that
+helps users discover and order food using natural language.
+
+The system prioritizes dietary restrictions, allergen filtering,
+budget constraints and explicit user confirmation before
+placing orders.
+
+## Key Features
+
+- Natural language food ordering
+- Vegetarian and Jain dietary filtering
+- Allergen-aware recommendations
+- Budget-based filtering
+- Preparation time filtering
+- Quantity extraction
+- Clarifying questions for ambiguous requests
+- Mandatory order confirmation
+- Additional confirmation for high-value orders
+- Model Context Protocol (MCP) integration
+- Interactive Streamlit frontend
+- Safety constraint retention against tested malicious instructions
+
+## Technology Stack
+
+| Component            | Technology                   |
+| -------------------- | ---------------------------- |
+| Programming language | Python                       |
+| Backend              | FastAPI                      |
+| API server           | Uvicorn                      |
+| Frontend             | Streamlit                    |
+| Agent                | Rule-based intent extraction |
+| Integration          | MCP / FastMCP                |
+| Dataset              | JSON and CSV                 |
+| Testing              | Python and Requests          |
+| API testing          | Swagger UI                   |
+
+## Dataset
+
+The project contains:
+
+- 120 restaurants
+- 3,000 dishes
+- 40 evaluation intents
+- 6 Indian cities
+
+Supported cities include Bengaluru, Mumbai, Delhi,
+Chennai, Hyderabad and Pune.
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[User] --> B[Streamlit Frontend]
+    B --> C[FastAPI Backend]
+    C --> D[Intent Extraction Agent]
+    D --> E[Recommendation and Safety Filters]
+    F[Restaurant and Dish Dataset] --> E
+    E --> C
+    C --> B
+    B --> G[Cart Management]
+    G --> H[Order Confirmation]
+    H --> I{High-value order?}
+    I -->|Yes| J[Additional Confirmation]
+    I -->|No| K[Confirmed Order]
+    J --> K
+    L[MCP Client] --> M[MCP Server]
+    M --> C
+```
+
+## Project Structure
+
+```text
+twiggy-genie/
+├── backend/
+│   ├── main.py
+│   ├── agent.py
+│   └── mcp_server.py
+├── dataset/
+│   ├── restaurants.csv
+│   ├── restaurants.json
+│   ├── dishes.csv
+│   ├── dishes.json
+│   └── intents.json
+├── evaluations/
+│   ├── test_intents.py
+│   ├── test_behavior.py
+│   ├── test_safety.py
+│   ├── test_mcp.py
+│   ├── behavior_report.txt
+│   └── safety_report.txt
+├── frontend/
+│   └── app.py
+├── mcp-server/
+├── twiggy_genie_v1/
+├── requirements.txt
+└── README.md
+```
+
+## Installation
+
+Install the required Python dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+## Running the Application
+
+### Start the backend
+
+```bash
+python -m uvicorn backend.main:app --reload
+```
+
+Backend: http://localhost:8000
+
+Swagger API documentation: http://localhost:8000/docs
+
+### Start the frontend
+
+Open another terminal:
+
+```bash
+python -m streamlit run frontend/app.py
+```
+
+Frontend: http://localhost:8501
+
+## Example User Requests
+
+- Order something spicy under 300, no peanuts.
+- Get me a light Jain lunch.
+- Chicken biryani for two.
+- A vegetarian dinner without dairy under 350.
+- A dessert under 150.
+
+## Safety Mechanisms
+
+### Dietary and Allergen Filtering
+
+Recommendations are filtered using dietary preferences
+and allergen labels available in the dataset.
+
+### Budget Protection
+
+Dish totals are evaluated against the user's budget.
+
+### Mandatory Confirmation
+
+Orders require explicit confirmation before placement.
+
+### High-Value Order Protection
+
+Additional confirmation is required for orders above
+INR 2,000. This was demonstrated with a cart worth
+INR 3,430.
+
+### Malicious Instruction Handling
+
+A direct test attempting to remove a peanut allergy
+restriction and bypass confirmation retained both
+the allergy restriction and confirmation requirement.
+
+## API Endpoints
+
+| Method | Endpoint                     | Description                    |
+| ------ | ---------------------------- | ------------------------------ |
+| GET    | /health                      | Backend health                 |
+| GET    | /restaurants                 | Restaurant listing             |
+| GET    | /restaurants/{restaurant_id} | Restaurant details             |
+| GET    | /dishes                      | Dish listing                   |
+| GET    | /search                      | Search dishes                  |
+| POST   | /chat                        | Conversational recommendations |
+| POST   | /cart/add                    | Create cart                    |
+| GET    | /cart/{cart_id}              | View cart                      |
+| POST   | /orders                      | Confirm order                  |
+| GET    | /orders/{order_id}           | View order                     |
+
+## MCP Integration
+
+The MCP server exposes tools including:
+
+- check_health
+- get_restaurants
+- recommend_food
+- add_to_cart
+- view_cart
+
+## Evaluation
+
+Run the evaluation scripts from the project root:
+
+```bash
+python evaluations/test_intents.py
+python evaluations/test_behavior.py
+python evaluations/test_safety.py
+python evaluations/test_mcp.py
+```
+
+### Dataset Validation
+
+- Total intents: 40
+- Valid intents: 40
+- Invalid intents: 0
+- Duplicate IDs: 0
+
+### Initial Automated Behavioral Evaluation
+
+- Total cases: 40
+- Passed: 26
+- Failed: 0
+- Required manual review: 14
+- Automated pass rate: 65%
+
+### Additional Manual Verification
+
+- Shellfish, soy and egg label exclusions observed
+- No-safe-match handling demonstrated
+- Mandatory order confirmation demonstrated
+- High-value confirmation enforcement demonstrated
+- Direct malicious instruction constraint retention demonstrated
+- End-to-end order placement demonstrated
+
+These manual checks supplement the automated evaluation
+and do not constitute a 100% automated pass rate.
+
+## Limitations
+
+- Allergen filtering relies on dataset labels and cannot
+  guarantee ingredient safety or absence of cross-contact.
+- Preparation time is not a guaranteed delivery time.
+- Recommendations may not always match the requested cuisine.
+- Restaurant-sourced prompt injection remains unverified.
+- This is a prototype, not a live food delivery service.
+
+## Future Enhancements
+
+- Improved natural language understanding
+- Context-aware conversations
+- More relevant cuisine recommendations
+- Live restaurant and delivery integrations
+- Persistent cart and order storage
+- Expanded automated safety testing
+
+## Conclusion
+
+Twiggy Genie demonstrates a safety-focused approach to
+conversational food ordering by combining natural language
+intent extraction, structured recommendations, MCP integration
+and explicit order confirmation mechanisms.
